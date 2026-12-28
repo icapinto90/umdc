@@ -4,7 +4,14 @@
   "private": true,
   "description": "Site de Noé Mémorable et sa page /admin",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
-  "dependencies": { "express": "^5.0.0" }
+  "scripts": {
+    "build": "node -e \"console.log('Rien à construire')\"",
+    "start": "NODE_ENV=production node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
 }

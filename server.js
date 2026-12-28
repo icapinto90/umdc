@@ -1,15 +1,16 @@
 /* Noé Mémorable : le site, l'inscription par SMS et la page /admin.
    Démarrer : npm install, puis npm start.
    Réglages (variables d'environnement, ou fichier .env à côté de celui-ci) :
-     ADMIN_MOT_DE_PASSE  obligatoire pour ouvrir /admin, 12 caractères au moins
-     DOSSIER_DONNEES     où garder les numéros, les textes et les photos
-     PORT                3000 par défaut */
+     ADMIN_PASSWORD  obligatoire pour ouvrir /admin, 12 caractères au moins
+     DATA_DIR        où garder les numéros, les textes et les photos (data/ par défaut)
+     PORT            3000 par défaut
+     TRUST_PROXY     true, ou le nombre de proxies devant le site (1 par défaut) */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), express = require('express');
 
 try { process.loadEnvFile(path.join(__dirname, '.env')); } catch (_) { /* pas de fichier .env */ }
-const MOT = process.env.ADMIN_MOT_DE_PASSE || '';
+const MOT = process.env.ADMIN_PASSWORD || '';
 const OUVERT = MOT.length >= 12;
-const DONNEES = path.resolve(process.env.DOSSIER_DONNEES || path.join(__dirname, 'donnees'));
+const DONNEES = path.resolve(__dirname, process.env.DATA_DIR || 'data');
 const PHOTOS = path.join(DONNEES, 'photos');
 const PLATEFORMES = ['SPOTIFY', 'APPLE MUSIC', 'YOUTUBE MUSIC', 'TIDAL', 'DEEZER'];
 const NOYAUX = ['or', 'rose', 'vert', 'lavande', 'h6', 'h7', 'h8', 'h9', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17'];
@@ -103,7 +104,8 @@ migrer(); ecrire('contenu.json', contenu);
 /* ---------- serveur ---------- */
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', 1);
+const PROXY = (process.env.TRUST_PROXY || '1').trim();
+app.set('trust proxy', PROXY === 'true' ? true : PROXY === 'false' ? false : /^\d+$/.test(PROXY) ? Number(PROXY) : PROXY);
 app.use((q, r, suite) => { r.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' }); suite(); });
 
 /* limite d'essais par adresse */
@@ -239,5 +241,5 @@ app.use((err, q, r, suite) => {
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`Site prêt sur le port ${port}. Données dans ${DONNEES}`);
-  if (!OUVERT) console.warn('/admin est fermé : choisis ADMIN_MOT_DE_PASSE (12 caractères au moins) dans les réglages du serveur.');
+  if (!OUVERT) console.warn('/admin est fermé : choisis ADMIN_PASSWORD (12 caractères au moins) dans les réglages du serveur.');
 });
