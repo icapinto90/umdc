@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noé Mémorable</title>
+<link rel="preload" href="/fichiers/condor.otf" as="font" type="font/otf" crossorigin>
+<meta name="description" content="Noé Mémorable, Un monde de chalance">
+<meta name="theme-color" content="#ffffff">
+<style>
+body{margin:0;background:#fff}
+[hidden]{display:none!important}
+.nm{container-type:inline-size;width:100%;background:#fff;color:#000;font-family:Condor,AccentsNM,Rosario,'Gill Sans',sans-serif;font-weight:500;font-variant-numeric:lining-nums;font-size:17px;line-height:1.3}
+.vide{position:absolute;inset:0;display:grid;place-items:center;color:#707070;font-size:15px;letter-spacing:.06em}
+.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.touche{position:absolute;border-radius:50%}
+.f-bleu,.f-rose,.f-lavande,.f-h9,.f-h10,.f-h13,.f-h16{--n:#fffe00;--e:#000}.f-corail,.f-h7,.f-h12,.f-h14{--n:#ff5a00;--e:#000}.f-eau,.f-h8,.f-h17{--n:#00ff78;--e:#000}.f-perle,.f-h6,.f-h11,.f-h15,.f-or,.f-vert,.f-rejoindre{--n:#001dff;--e:#fff}
+.nm button,.nm input{font:inherit;color:inherit;letter-spacing:inherit}
+.nm button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.nm a{color:inherit;text-decoration:none}
+.nm :focus-visible{outline:2px solid #000;outline-offset:4px}
+.scene{position:relative;height:max(100vh,640px);height:max(100dvh,640px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.cel{position:absolute;left:0;top:0;width:400px;height:400px;pointer-events:none}
+.cel img{position:absolute;inset:0;width:100%;height:100%}
+.pres .cel{will-change:auto}
+.moitie{position:absolute;z-index:110;overflow:hidden;background:#fff}
+.moitie.b{box-shadow:inset 1px 0 #000}
+.sur-photo .nom i:not(.esp){background:#fff;box-shadow:0 0 0 .24em #fff}
+.nom{position:absolute;z-index:200;left:40px;right:40px;top:18px;height:48px;display:flex!important;justify-content:space-between;align-items:center;font-size:19px!important}
+.nom i{font-style:normal}.nom .esp{width:2cqw}
+.mot{position:absolute;z-index:2;left:48px;bottom:44px;white-space:nowrap;font-size:clamp(40px,5.5cqw,88px)!important;line-height:1.04!important;letter-spacing:-.015em!important}
+.mot::before{content:"";position:absolute;z-index:-1;left:-.16em;right:-.16em;top:.02em;bottom:-.08em;background:#fff}
+.moitie:hover .mot::before,.mot:focus-visible::before{background:var(--n)}
+.moitie:hover .mot,.mot:focus-visible{color:var(--e)}
+.gauche{position:absolute;z-index:120;left:40px;top:50%;transform:translateY(-50%);max-width:47cqw}
+.titre{margin:0;font-weight:500;font-size:clamp(40px,5.5cqw,88px);line-height:1.04;letter-spacing:-.015em}
+.petit{font-size:clamp(28px,2.7cqw,42px);line-height:1.15}
+.titre span{display:table;color:var(--e);position:relative;white-space:nowrap}
+.titre span::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-.22em;top:.02em;bottom:-.08em;background:var(--n)}
+.sous{margin:22px 0 0;font-size:16px;letter-spacing:.06em;line-height:1.5}
+.sous:empty{display:none}
+.suite{margin-top:34px;display:flex;align-items:center;gap:14px}
+.ell{position:relative;z-index:0;height:56px;margin-right:18px;letter-spacing:.14em!important;font-size:20px!important;white-space:nowrap}
+.ell::before,.ell::after{content:"";position:absolute;z-index:-1;left:0;right:.14em}
+.ell::before{left:-.3em;right:-.16em;top:calc(50% - .72em);bottom:11px;background:var(--n);transform:scaleX(0)}
+.ell::after{bottom:11px;height:1px;background:#000}
+.ell:hover::before,.ell:focus-visible::before{transform:none}
+.ell:hover,.ell:focus-visible{color:var(--e)}
+.fl{width:48px;height:48px;display:grid!important;place-items:center}
+.fl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3}
+.liens{list-style:none;margin:26px 0 0;padding:0}
+.liens a{position:relative;display:table;font-size:clamp(36px,min(5vw,9.4vh),80px);line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
+.liens a::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-.2em;top:.08em;bottom:0;background:var(--n);transform:scaleX(0)}
+.liens a:hover::before,.liens a:focus-visible::before{transform:none}
+.liens a:hover,.liens a:focus-visible{color:var(--e)}
+.liens svg{width:.27em;height:.27em;margin-left:.16em;vertical-align:.42em;fill:none;stroke:currentColor;stroke-width:1.5}
+.compte{display:block;font-size:15px;letter-spacing:.06em;line-height:1.4;margin:-2px 0 14px}
+.prose{margin:26px 0 0;max-width:540px;font-size:19px;line-height:1.55;letter-spacing:.015em}
+.prose p{margin:0 0 .9em}
+.defile{position:absolute;inset:0;z-index:110;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.defile:focus-visible{outline-offset:-4px}
+.entete{position:relative}
+.entete h2{position:absolute;left:40px;bottom:20px}
+.photo{position:relative;overflow:hidden;background:#fff}
+.photo img{display:block;width:100%;height:auto}
+.credit{position:absolute;z-index:1;left:40px;bottom:20px;max-width:calc(100% - 80px);padding:.15em .6em;background:#fff;font-size:15px;line-height:1.6;letter-spacing:.06em}
+.en-galerie .retour{background:#fff;padding:0 .9em;left:auto;right:40px}
+.champ{display:block;box-sizing:border-box;width:100%;height:64px;margin-top:4px;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;background:none;outline-offset:6px;font-size:34px!important}
+.champ::placeholder{color:#767676;opacity:1}
+.accord{display:flex;gap:14px;align-items:flex-start;margin:24px 0 28px;font-size:14px;line-height:1.5;letter-spacing:.04em;cursor:pointer}
+.accord input{appearance:none;flex:none;width:28px;height:28px;margin:-3px 0 0;border:1px solid #000;border-radius:50%;cursor:pointer}
+.accord input:checked{background:radial-gradient(circle,var(--e) 0 5px,var(--n) 5.5px)}
+.retour{position:absolute;z-index:200;left:40px;bottom:20px;min-height:44px;font-size:15px!important;letter-spacing:.1em!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:820px){.nom{left:20px;right:20px;top:10px;font-size:16px!important}.gauche{left:20px;right:20px;max-width:none}.roue{top:auto;bottom:22px;transform:none}.dedans{top:auto;bottom:74px;transform:none}.titre{font-size:min(42px,10cqw)}.petit{font-size:27px}.sous{margin-top:12px;font-size:14px}.suite{margin-top:16px;gap:8px}.ell{height:52px;font-size:18px!important}.ell::after{bottom:10px}.liens{margin-top:14px}.liens a{font-size:36px;line-height:1.24}.compte{margin:-2px 0 8px;font-size:14px}.prose{font-size:15px;line-height:1.5;margin-top:16px}.entete h2{left:20px;bottom:14px}.champ{height:52px;font-size:26px!important}.accord{margin:16px 0;font-size:13px}.moitie.b{box-shadow:inset 0 1px #000}.mot{left:26px;bottom:26px;font-size:42px!important}.retour{left:20px;bottom:14px}.en-galerie .retour{right:20px}.credit{left:20px;bottom:14px;max-width:calc(100% - 40px);font-size:13px}}
+.nm.t-jaune{--n:#fffe00;--e:#000}.nm.t-orange{--n:#ff5a00;--e:#000}.nm.t-vert{--n:#00ff78;--e:#000}.nm.t-bleu{--n:#001dff;--e:#fff}
+.acc::before{top:-.24em!important}
+.tourne .cel{will-change:transform}
+</style>
+</head>
+<body>
+
+<script>
+const RESEAUX = [
+  ['INSTAGRAM', 'https://www.instagram.com/noememorable', 'NOEMEMORABLE'],
+  ['X', 'https://x.com/noememorable', 'NOEMEMORABLE'],
+  ['YOUTUBE', 'https://www.youtube.com/@No%C3%A9M%C3%A9morable', 'NOÉMÉMORABLE']
+];
+window.NOE = /*CONTENU*/null;
+</script>
+
+<div class="nm" id="nm">
+<div class="scene" id="scene">
+
+<button type="button" class="nom" id="accueil" aria-label="Noé Mémorable, retour à l'entrée"><i>N</i><i>O</i><i>É</i><i class="esp"></i><i>M</i><i>É</i><i>M</i><i>O</i><i>R</i><i>A</i><i>B</i><i>L</i><i>E</i></button>
+
+<!-- Entrée : deux moitiés -->
+<div class="moitie a f-bleu" id="mListen"><span class="vide">PHOTO LISTEN</span><button type="button" class="mot">LISTEN</button></div>
+<div class="moitie b f-rejoindre" id="mRejoindre"><span class="vide">PHOTO REJOINDRE</span><button type="button" class="mot" id="motR">REJOINDRE</button></div>
+<h1 class="sr" id="h1">NOÉ MÉMORABLE</h1>
+
+<!-- Roue -->
+<div id="cellules" aria-hidden="true"></div>
+<nav id="touches" aria-label="La roue"></nav>
+<main class="gauche roue" id="vRoue">
+<h2 class="titre" id="titre"></h2>
+<p class="sous" id="annee"></p>
+<div class="suite"><button type="button" class="ell" id="ouvrir"></button><button type="button" class="fl" id="haut" aria-label="Bulle précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" class="fl" id="bas" aria-label="Bulle suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+</main>
+
+<!-- Intérieur d'une bulle -->
+<main class="gauche dedans" id="dedans"><h2 class="titre petit"><span id="nomBulle"></span></h2><div id="contenu"></div></main>
+
+<!-- Zine -->
+<main class="defile" id="vGalerie" tabindex="0" aria-label="Zine"><div class="entete" id="entete"><h2 class="titre petit"><span>ZINE</span></h2></div></main>
+
+<!-- Inscription -->
+<main class="gauche dedans" id="inscription">
+<h2 class="titre petit"><span>REJOINS LA LISTE</span></h2>
+<p class="sous">DES MORCEAUX EXCLUSIFS DIRECTEMENT PAR SMS</p>
+<form id="form" style="margin-top:34px;width:min(100%,440px)">
+<label for="tel" style="letter-spacing:.06em;font-size:15px">TON NUMÉRO</label>
+<input id="tel" class="champ" type="tel" autocomplete="tel" required placeholder="+41">
+<input id="site" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="accord"><input type="checkbox" required><span>OUI JE VEUX RECEVOIR LES NOUVELLES DE NOÉ MÉMORABLE PAR SMS<br>DÉSINSCRIPTION À TOUT MOMENT SUR SIMPLE MESSAGE</span></label>
+<button type="submit" class="ell">REJOINDRE</button>
+</form>
+<p role="status" class="titre petit" id="merci" style="margin-top:34px"></p>
+</main>
+
+<button type="button" class="retour" id="retour">RETOUR</button>
+</div>
+</div>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), scene = $('scene');
+  const FLECHE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 10.5L10.5 1.5M3.5 1.5h7v7"/></svg><span class="sr">, nouvel onglet</span>';
+  /* contenu : celui de l'admin quand le site tourne sur son serveur, sinon les réglages du haut de page */
+  const C = window.NOE || { sorties: SORTIES, prochainement: PROCHAINEMENT, photos: PHOTOS, galerie: PHOTOS.galerie.length ? PHOTOS.galerie : PROVISOIRES };
+  const e_ = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const lien = ([nom, url, compte]) => `<li><a href="${e_(url)}" target="_blank" rel="noopener">${e_(nom)}${FLECHE}</a>${compte ? `<span class="compte">${e_(compte)}</span>` : ''}</li>`;
+  /* bulle : un nom simple, ou une cellule tirée au sort « noyau_membrane_angle_angle_miroir_teinte_surlignage » */
+  const cellule = (b) => { const [n, m, a, c, r, t] = b.split('_'), B = BULLES[n]; return m ? [[B[0], `rotate(${+a}deg) scaleX(${r === '1' ? -1 : 1})`, +t ? `hue-rotate(${+t}deg)` : ''], [BULLES[m][BULLES[m].length - 1], `rotate(${+c}deg)`, '']] : B.map((x) => [x, '', '']); };
+  const sortie = (s) => ({ id: s.id, bulle: s.bulle, peau: s.bulle.split('_')[0], ton: s.bulle.split('_')[6] || '', lignes: s.titre, ...(s.liens.length ? { sous: s.annee, verbe: 'ÉCOUTER', html: `<ul class="liens">${s.liens.map(lien).join('')}</ul>` } : { sous: s.texte, verbe: 'DÉCOUVRIR', html: `<div class="prose"><p>${e_(s.texte)}</p></div>` }) });
+  const LISTE = [
+    ...C.sorties.map(sortie),
+    { id: 'reseaux', peau: 'corail', lignes: ['RÉSEAUX'], sous: 'INSTAGRAM X YOUTUBE', verbe: 'SUIVRE', html: `<ul class="liens">${RESEAUX.map(lien).join('')}</ul>` },
+    { id: 'coming-soon', peau: 'perle', lignes: ['COMING SOON'], sous: C.prochainement.texte, verbe: 'DÉCOUVRIR', html: `<div class="prose"><p>${e_(C.prochainement.texte)}</p></div>` },
+    ...(C.galerie.length ? [{ id: 'zine', peau: 'eau', lignes: ['ZINE'], sous: '', verbe: 'REGARDER' }] : [])
+  ];
+  const N = LISTE.length, PAS = 360 / N;
+  const mix = (a, b, t) => a + (b - a) * t, tour = (d) => ((d + 540) % 360 + 360) % 360 - 180;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* vue : entree, roue, bulle, rejoindre */
+  let vue = 'entree', rot = 0, av = 0, geste = null, bouge = false, fige = 0;
+
+  /* éléments créés depuis les listes */
+  const cel = LISTE.map((b, i) => {
+    const c = document.createElement('div'); c.className = 'cel';
+    cellule(b.bulle || b.peau).forEach(([src, tr, teinte]) => { const im = new Image(); im.src = src; im.style.transform = tr; im.style.filter = teinte; im.alt = ''; im.draggable = false; c.append(im); });
+    $('cellules').append(c);
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'touche';
+    t.onclick = () => { if (bouge) return; i === devant() ? aller(b.id) : tourner(i); };
+    $('touches').append(t);
+    return { c, t };
+  });
+  C.galerie.forEach((g, i) => {
+    const d = document.createElement('div'), im = new Image(); d.className = 'photo'; im.alt = 'Photo ' + (i + 1); im.draggable = false;
+    if (g.w) { im.width = g.w; im.height = g.h; }
+    im.loading = i ? 'lazy' : 'eager'; im.src = g.src || g;
+    d.append(im);
+    if (g.credit) { const c = document.createElement('span'); c.className = 'credit'; c.textContent = g.credit; d.append(c); }
+    $('vGalerie').append(d);
+  });
+  [['mListen', C.photos.listen], ['mRejoindre', C.photos.rejoindre]].forEach(([id, src]) => {
+    if (window.NOE) $(id).querySelector('.vide').textContent = '';
+    if (!src) return;
+    const im = new Image(); im.className = 'fond'; im.alt = ''; im.draggable = false;
+    im.onload = () => $(id).querySelector('.vide').replaceWith(im); im.src = src;
+  });
+
+  function devant() { let b = 0, m = 999; LISTE.forEach((_, i) => { const a = Math.abs(tour(rot + i * PAS)); if (a < m) { m = a; b = i; } }); return b; }
+  function tourner(i) {
+    cancelAnimationFrame(av);
+    const de = rot, par = tour(-i * PAS - rot), t0 = performance.now(), ms = 600 + Math.abs(par) * 5;
+    mouvement(true);
+    if (calme.matches) { rot = de + par; mouvement(false); return peindre(); }
+    const pas = (n) => { const u = Math.min(1, Math.max(0, (n - t0) / ms)); rot = de + par * (1 - Math.pow(1 - u, 3)); peindre(); if (u < 1) av = requestAnimationFrame(pas); else mouvement(false); };
+    av = requestAnimationFrame(pas);
+  }
+  /* accélération pendant la rotation seulement : à l'arrêt, le navigateur redessine les bulles à leur vraie taille, donc nettes */
+  function mouvement(oui) { $('cellules').classList.toggle('tourne', oui); }
+  const cran = (n) => tourner((devant() + n + N) % N);
+
+  /* chaque écran a son adresse : le bouton précédent du navigateur fonctionne */
+  function aller(h) { if (location.hash.slice(1) === h) return lire(); h ? location.hash = h : (history.pushState(null, '', location.pathname + location.search), lire()); }
+  function lire() {
+    const h = decodeURIComponent(location.hash.slice(1)), i = LISTE.findIndex((b) => b.id === h);
+    vue = h === 'roue' ? 'roue' : h === 'rejoindre' ? 'rejoindre' : i >= 0 ? 'bulle' : 'entree';
+    if (i >= 0) { cancelAnimationFrame(av); mouvement(false); rot = -i * PAS; $('vGalerie').scrollTop = 0; }
+    peindre();
+  }
+  addEventListener('hashchange', lire); addEventListener('popstate', lire);
+
+  /* un titre trop long rétrécit au lieu de sortir de l'écran */
+  function ajuster(el, max) {
+    el.style.fontSize = '';
+    const large = Math.max(0, ...[...el.querySelectorAll('span')].map((x) => x.offsetWidth));
+    if (large > max) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * max / large + 'px';
+  }
+
+  let ecrit = '', largeur = 0;
+  function peindre() {
+    const W = scene.offsetWidth, H = scene.offsetHeight, tel = W < 820, F = devant(), moi = LISTE[F];
+    const entree = vue === 'entree', rej = vue === 'rejoindre', dans = vue === 'bulle', gal = dans && moi.id === 'zine';
+    $('nm').className = 'nm f-' + (rej ? 'rejoindre' : moi.peau) + (!rej && moi.ton ? ' t-' + moi.ton : '') + (entree || rej ? ' sur-photo' : gal ? ' sur-photo en-galerie' : '');
+    $('mListen').hidden = !entree; $('mRejoindre').hidden = !(entree || rej); $('motR').hidden = rej; $('h1').hidden = !entree;
+    $('cellules').hidden = !(vue === 'roue' || dans); $('touches').hidden = $('vRoue').hidden = vue !== 'roue';
+    $('dedans').hidden = !dans || gal; $('vGalerie').hidden = !gal; $('inscription').hidden = !rej; $('retour').hidden = !(dans || rej);
+    scene.style.cursor = vue === 'roue' ? (geste && geste.on ? 'grabbing' : 'grab') : 'default';
+
+    /* les deux moitiés de l'entrée */
+    const mW = Math.round(W / 2), mH = Math.round(H / 2), cadre = (el, x, y, w, h) => Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', cursor: entree ? 'pointer' : 'default' });
+    if (tel) { cadre($('mListen'), 0, 0, W, mH); rej ? cadre($('mRejoindre'), 0, 0, W, Math.max(120, H - 460)) : cadre($('mRejoindre'), 0, mH, W, H - mH); }
+    else { cadre($('mListen'), 0, 0, mW, H); cadre($('mRejoindre'), mW, 0, W - mW, H); }
+    if (!(vue === 'roue' || dans)) return;
+
+    /* textes de la bulle de devant */
+    if (ecrit !== moi.id + vue || largeur !== W) {
+      ecrit = moi.id + vue; largeur = W;
+      $('titre').innerHTML = moi.lignes.map((l) => `<span${/[À-Ü]/.test(l) ? ' class="acc"' : ''}>${e_(l)}</span>`).join(''); $('annee').textContent = moi.sous; $('ouvrir').textContent = moi.verbe;
+      $('nomBulle').textContent = moi.lignes.join(' '); $('nomBulle').className = /[À-Ü]/.test(moi.lignes.join('')) ? 'acc' : ''; $('contenu').innerHTML = moi.html || '';
+      const max = tel ? W - 32 : W * .49; ajuster($('titre'), max); if (dans) ajuster($('nomBulle').parentNode, max);
+    }
+
+    /* roue verticale : axe horizontal, légèrement tournée pour laisser voir l'arrière */
+    const libre = H - 236, cx = W * (tel ? .5 : .555), cy = tel ? libre * .535 : H * .5, R = tel ? libre * .347 : H * .355, XS = W * (tel ? .19 : .095), YS = H * (tel ? .03 : .025);
+    const base = (tel ? libre * .16 : H * .2) * (N > 14 ? .44 : N > 11 ? .52 : N > 8 ? .62 : N > 6 ? .76 : N > 4 ? .88 : 1), D = 1.72, libreBulle = moi.peau === 'perle';
+    const GS = gal ? Math.min(H * .54, W * .86) : tel ? H * (libreBulle ? .47 : .53) : Math.min(H * 1.14, W * .76), GX = W * (gal ? .5 : tel ? .6 : .835), GY = gal ? 72 + GS / 2 : H * (tel ? (libreBulle ? .2 : .24) : .52);
+    $('entete').style.height = Math.round(72 + GS + (tel ? 60 : 16)) + 'px';
+    LISTE.forEach((b, i) => {
+      const a = tour(rot + i * PAS) * Math.PI / 180, c = Math.cos(a), q = D / (D - c), lui = i === F, { c: el, t } = cel[i];
+      let x = cx + c * XS, y = cy + c * YS - Math.sin(a) * R * mix(1, q, N > 4 ? .3 : .12), g = base * q;
+      if (dans && lui) { x = GX; y = GY; g = GS; }
+      const fond = Math.pow((1 - c) / 2, 3), flou = fond * (tel ? 9 : 13) * 400 / g;
+      el.hidden = dans && !lui;
+      el.style.transform = `translate(${(x - 200).toFixed(1)}px,${(y - 200).toFixed(1)}px) scale(${(g / 400).toFixed(4)})`;
+      el.style.zIndex = lui ? 100 : Math.round(52 + c * 10); el.style.opacity = lui ? 1 : (1 - fond * .22).toFixed(3); el.style.filter = flou < .4 ? 'none' : `blur(${flou.toFixed(1)}px)`;
+      const s = Math.max(44, g);
+      Object.assign(t.style, { left: x - s / 2 + 'px', top: y - s / 2 + 'px', width: s + 'px', height: s + 'px', zIndex: 106 + Math.round(c * 10) });
+      t.setAttribute('aria-label', (lui ? b.verbe + ', ' : '') + b.lignes.join(' '));
+    });
+  }
+
+  /* gestes */
+  scene.addEventListener('pointerdown', (e) => { if (vue !== 'roue') return; geste = { y: e.clientY, rot, on: false, i: devant(), dy: 0 }; bouge = false; });
+  scene.addEventListener('pointermove', (e) => {
+    const g = geste; if (!g) return;
+    g.dy = e.clientY - g.y;
+    if (!g.on) { if (Math.abs(g.dy) < 7) return; g.on = bouge = true; mouvement(true); cancelAnimationFrame(av); try { scene.setPointerCapture(e.pointerId); } catch (_) {} }
+    rot = g.rot - g.dy * 57.3 / (scene.offsetHeight * .34); peindre();
+  });
+  const lacher = () => { const g = geste; geste = null; if (!g || !g.on) return; const i = devant(); tourner(i === g.i && Math.abs(g.dy) > 44 ? (i + (g.dy < 0 ? -1 : 1) + N) % N : i); setTimeout(() => { bouge = false; }, 60); };
+  scene.addEventListener('pointerup', lacher); scene.addEventListener('pointercancel', lacher);
+  scene.addEventListener('wheel', (e) => { if (vue !== 'roue') return; e.preventDefault(); const n = performance.now(); if (Math.abs(e.deltaY) < 6 || n < fige) return; fige = n + 720; cran(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && (vue === 'bulle' || vue === 'rejoindre')) $('retour').click(); if (vue === 'roue' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); cran(e.key === 'ArrowDown' ? 1 : -1); } });
+
+  $('mListen').onclick = () => aller('roue');
+  $('mRejoindre').onclick = () => { if (vue === 'entree') aller('rejoindre'); };
+  $('accueil').onclick = () => aller('');
+  $('ouvrir').onclick = () => aller(LISTE[devant()].id);
+  $('haut').onclick = () => cran(-1); $('bas').onclick = () => cran(1);
+  $('retour').onclick = () => aller(vue === 'rejoindre' ? '' : 'roue');
+  $('form').onsubmit = async (e) => {
+    e.preventDefault();
+    const dire = (html) => { $('merci').innerHTML = html; };
+    const ou = window.NOE ? '/api/inscription' : ENVOI;
+    if (!ou) return dire('LA LISTE OUVRE PROCHAINEMENT');
+    try {
+      const r = await fetch(ou, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ telephone: $('tel').value, site: $('site').value }) });
+      if (r.status === 400) return dire('NUMÉRO INCOMPLET<br>COMMENCE PAR TON INDICATIF');
+      if (!r.ok) throw 0;
+      $('form').hidden = true; dire('BIENVENUE<br>TU SERAS PARMI LES PREMIERS PRÉVENUS');
+    } catch (_) { dire('ENVOI IMPOSSIBLE<br>RÉESSAIE DANS UN INSTANT'); }
+  };
+  new ResizeObserver(peindre).observe(scene);
+  lire();
+});
+</script>
+
+<style>
+@font-face{font-family:Condor;font-weight:500;font-display:swap;src:url(/fichiers/condor.otf) format('opentype')}
+@font-face{font-family:AccentsNM;font-weight:500;font-display:swap;src:url(/fichiers/accents.otf) format('opentype');unicode-range:U+C0,U+C2,U+C7-CB,U+CE,U+CF,U+D4,U+D9,U+DB,U+DC}
+@font-face{font-family:Rosario;font-weight:700;font-display:swap;src:url(/fichiers/rosario-700.woff2) format('woff2')}
+</style>
+<script>
+const BULLES = {
+  bleu: ['/fichiers/bleu_n.webp', '/fichiers/bleu_m.webp'],
+  corail: ['/fichiers/corail_n.webp', '/fichiers/corail_m.webp'],
+  perle: ['/fichiers/perle_m.webp'],
+  eau: ['/fichiers/eau_n.webp', '/fichiers/eau_m.webp'],
+  or: ['/fichiers/or_n.webp', '/fichiers/or_m.webp'],
+  rose: ['/fichiers/rose_n.webp', '/fichiers/rose_m.webp'],
+  vert: ['/fichiers/vert_n.webp', '/fichiers/vert_m.webp'],
+  lavande: ['/fichiers/lavande_n.webp', '/fichiers/lavande_m.webp'],
+  h6: ['/fichiers/h6_n.webp'],
+  h7: ['/fichiers/h7_n.webp'],
+  h8: ['/fichiers/h8_n.webp', '/fichiers/h8_m.webp'],
+  h9: ['/fichiers/h9_n.webp'],
+  h10: ['/fichiers/h10_n.webp', '/fichiers/h10_m.webp'],
+  h11: ['/fichiers/h11_n.webp', '/fichiers/h11_m.webp'],
+  h12: ['/fichiers/h12_n.webp'],
+  h13: ['/fichiers/h13_n.webp'],
+  h14: ['/fichiers/h14_n.webp'],
+  h15: ['/fichiers/h15_n.webp'],
+  h16: ['/fichiers/h16_n.webp'],
+  h17: ['/fichiers/h17_n.webp']
+};
+</script>
+</body>
+</html>

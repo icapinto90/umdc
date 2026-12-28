@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin, Noé Mémorable</title>
+<style>
+@font-face{font-family:Condor;font-weight:500;src:url(/fichiers/condor.otf) format('opentype')}
+@font-face{font-family:AccentsNM;font-weight:500;src:url(/fichiers/accents.otf) format('opentype');unicode-range:U+C0,U+C2,U+C7-CB,U+CE,U+CF,U+D4,U+D9,U+DB,U+DC}
+/* dans les champs : plus de hauteur, sinon les accents sont rognés */
+@font-face{font-family:CondorChamp;font-weight:500;ascent-override:100%;descent-override:28%;src:url(/fichiers/condor.otf) format('opentype')}
+@font-face{font-family:AccentsChamp;font-weight:500;ascent-override:100%;descent-override:28%;src:url(/fichiers/accents.otf) format('opentype');unicode-range:U+C0,U+C2,U+C7-CB,U+CE,U+CF,U+D4,U+D9,U+DB,U+DC}
+@font-face{font-family:Rosario;font-weight:700;src:url(/fichiers/rosario-700.woff2) format('woff2')}
+@font-face{font-family:Rosario;font-weight:500;src:url(/fichiers/rosario-500.woff2) format('woff2')}
+:root{--marge:40px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#000;font:500 17px/1.35 Condor,AccentsNM,Rosario,'Gill Sans',sans-serif;font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+button:disabled{opacity:.45;cursor:default}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #000;outline-offset:4px}
+h1,h2,h3,p{margin:0;font-weight:500}
+.jaune{--n:#fffe00;--e:#000}.orange{--n:#ff5a00;--e:#000}.vert{--n:#00ff78;--e:#000}.bleu{--n:#001dff;--e:#fff}
+
+.nom{display:flex;justify-content:space-between;align-items:center;height:48px;margin:18px var(--marge) 0;font-size:19px}
+.nom i{font-style:normal}.nom .esp{width:2vw}
+
+/* un seul geste graphique : le mot surligné, comme sur le site */
+.fluo{position:relative;z-index:0;display:table;color:var(--e);white-space:nowrap}
+.fluo::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-.22em;top:.02em;bottom:-.08em;background:var(--n)}
+
+.bleu .fluo.acc::before{top:-.24em}
+
+.porte{min-height:calc(100vh - 66px);display:grid;align-content:center;padding:0 var(--marge) 80px}
+.porte h1{font-size:clamp(40px,5.5vw,88px);line-height:1.04;letter-spacing:-.015em;overflow:visible}
+.porte form{width:min(100%,440px);margin-top:44px}
+
+.cadre{display:grid;grid-template-columns:minmax(300px,31vw) minmax(0,820px);gap:0 7vw;padding:0 var(--marge);overflow-x:clip}
+.cote{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;padding:64px 0 32px;margin-top:-66px;padding-top:130px}
+.cote nav{display:grid;gap:10px;justify-items:start}
+.cote nav button{font-size:clamp(28px,2.7vw,42px);line-height:1.15;letter-spacing:-.015em}
+.cote nav button:not([aria-current]):hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cote nav sup{font-size:.42em;letter-spacing:0;margin-left:.3em;vertical-align:.95em;line-height:0}
+.pied{margin-top:auto;display:flex;gap:28px;font-size:15px;letter-spacing:.1em}
+.pied>*{min-height:44px;display:inline-flex;align-items:center}
+.pied>*:hover{text-decoration:underline;text-underline-offset:.3em}
+.corps{padding:64px 0 160px;min-width:0}
+
+.gros{font-family:Rosario;font-weight:700;font-size:clamp(88px,13vw,200px);line-height:.86;letter-spacing:-.04em}
+.sous{font-size:16px;letter-spacing:.06em;line-height:1.5}
+.info{font-size:15px;letter-spacing:.05em;line-height:1.55;max-width:640px}
+.gris{color:#666}
+
+.ell{position:relative;z-index:0;min-height:56px;padding:0 .14em 0 0;letter-spacing:.14em;font-size:19px;display:inline-flex;align-items:center;white-space:nowrap}
+.ell::before,.ell::after{content:"";position:absolute;z-index:-1;left:0;right:.14em;bottom:11px}
+.ell::before{left:-.3em;right:-.16em;top:13px;background:var(--n);transform:scaleX(0)}
+.ell::after{height:1px;background:#000}
+.ell:not(:disabled):hover::before,.ell:focus-visible::before{transform:none}
+.ell:not(:disabled):hover,.ell:focus-visible{color:var(--e)}
+.actions{display:flex;flex-wrap:wrap;gap:4px 40px;margin-top:28px;align-items:center}
+.petit{font-size:14px;letter-spacing:.1em;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.petit:not(:disabled):hover{text-decoration:underline;text-underline-offset:.3em}
+.petit.sur{background:#ff5a00;color:#000;padding:0 .7em;min-height:44px}
+
+.liste{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid #000}
+.liste li{display:grid;grid-template-columns:1fr auto auto;gap:0 32px;align-items:center;min-height:60px;border-bottom:1px solid #000;font-size:21px}
+.liste time{font-size:15px;letter-spacing:.04em}
+
+.champ{display:block;margin-top:30px}
+.champ>span{display:block;font-size:15px;letter-spacing:.06em}
+.champ input,.champ textarea{display:block;width:100%;height:52px;margin-top:2px;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;background:none;font-family:CondorChamp,AccentsChamp,Rosario,sans-serif;font-size:26px;line-height:1.7;resize:none}
+.champ:not(.lien) :is(input,textarea):focus-visible{outline:0;box-shadow:0 2px 0 #000}
+.champ textarea{height:auto;padding:8px 0 10px;line-height:1.35}
+.maj{text-transform:uppercase}
+.champ.lien{display:grid;grid-template-columns:190px 1fr;align-items:center;margin-top:0;border-bottom:1px solid #000}
+.champ.lien input{border:0;margin:0;font:500 16px/1.3 Rosario,sans-serif;text-overflow:ellipsis;height:56px;outline-offset:-2px}
+.champ.lien>span{font-size:18px;letter-spacing:.02em}
+.coller{border:1px solid #000;padding:14px 16px;margin:12px 0 10px}
+.coller textarea{width:100%;height:58px;border:0;background:none;resize:none;padding:0;font:500 16px/1.4 Rosario,sans-serif;display:block;outline-offset:14px}
+::placeholder{color:#666;opacity:1}
+.deux{display:grid;grid-template-columns:1fr 180px;gap:0 40px}
+.titre3{margin-top:54px;font-size:26px;letter-spacing:-.005em}
+
+.atelier{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:0 48px;margin-top:14px}
+.labo{position:sticky;top:24px;align-self:start}
+.labo .vue{position:relative;width:100%;aspect-ratio:1;margin-bottom:10px}
+.labo .boule{inset:0}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend,.glisse>span{padding:0;font-size:15px;letter-spacing:.06em}
+.choix{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0 -6px}
+.choix label{position:relative;width:60px;height:60px;border-radius:50%;cursor:pointer}
+.choix img{position:absolute;inset:5px;width:50px;height:50px}
+.choix input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.anneau{position:absolute;inset:0;border-radius:50%}
+.choix input:checked~.anneau{box-shadow:inset 0 0 0 1.5px #000}
+.choix input:focus-visible~.anneau{box-shadow:inset 0 0 0 3px #000}
+.glisse{display:block;margin-bottom:22px}
+.glisse input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:linear-gradient(#000,#000) center/100% 1px no-repeat;cursor:pointer}
+.glisse input[type=range].teintes{background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00) center/100% 8px no-repeat}
+.glisse input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid #000}
+.glisse input::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:#fff;border:1.5px solid #000}
+.case{display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer}
+.case input{appearance:none;width:28px;height:28px;margin:0;border:1px solid #000;border-radius:50%;cursor:pointer}
+.case input:checked{background:radial-gradient(circle,#000 0 6px,transparent 6.5px)}
+.fluos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+.fluos label{position:relative;cursor:pointer}
+.fluos span{display:flex;align-items:center;min-height:44px;padding:0 .5em;font-size:19px;background:var(--n);color:var(--e)}
+.fluos input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fluos input:checked~span{outline:1.5px solid #000;outline-offset:3px}
+.fluos input:focus-visible~span{outline:3px solid #000;outline-offset:3px}
+.boule{position:absolute;inset:9px}
+.boule img{position:absolute;inset:0;width:100%;height:100%}
+
+/* aperçu : ce que montre la rubrique sur le site */
+.apercu{position:relative;height:330px;overflow:hidden;border:1px solid #000;margin-bottom:12px;container-type:inline-size}
+.apercu .boule{inset:auto;width:max(330px,56cqw);aspect-ratio:1;right:-11%;top:50%;transform:translateY(-50%)}
+.apercu .dit{position:absolute;z-index:2;left:26px;top:50%;transform:translateY(-50%);max-width:60%}
+.apercu .fluo{font-size:clamp(17px,3.4cqw,28px);line-height:1.15}
+.apercu ul{list-style:none;margin:12px 0 0;padding:0;font-size:clamp(20px,4.6cqw,38px);line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
+.apercu .sous{margin-top:12px;font-size:14px}
+
+details{border-bottom:1px solid #000}
+details:first-of-type{border-top:1px solid #000}
+summary{list-style:none;display:flex;align-items:center;gap:18px;min-height:104px;cursor:pointer;font-size:26px;letter-spacing:-.005em}
+summary::-webkit-details-marker{display:none}
+summary .mini{position:relative;flex:none;width:76px;height:76px}
+summary .mini .boule{inset:0}
+summary .petit{margin-left:auto}
+details form{padding:0 0 40px}
+
+.depot{display:grid;place-content:center;justify-items:center;gap:6px;min-height:190px;padding:24px;border:1px solid #000;text-align:center;cursor:pointer;position:relative}
+.depot:hover,.depot.dessus{background:var(--n);color:var(--e)}
+.depot:hover .gris,.depot.dessus .gris{color:inherit}
+.depot input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.depot:focus-within{outline:2px solid #000;outline-offset:4px}
+.depot b{font-weight:500;font-size:26px}
+.grille{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 16px}
+.grille li{min-width:0}
+.grille .vue{height:190px;cursor:grab;background:#f4f4f4}
+.grille .vue img{display:block;width:100%;height:100%;object-fit:contain}
+.grille li.tire{opacity:.35}
+.grille li.cible .vue{outline:3px solid #00ff78}
+.grille .vue{position:relative}
+.cr{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:.1em .5em;background:#fff;font-size:12px;letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr:empty{display:none}
+.credit{display:block}
+.credit>span{font-size:13px;letter-spacing:.06em}
+.credit input{display:block;width:100%;height:40px;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;background:none;font:500 16px/1.7 CondorChamp,AccentsChamp,Rosario,sans-serif}
+.credit input:focus-visible{outline:0;box-shadow:0 2px 0 #000}
+.attente{margin-top:90px;border-top:1px solid #000}
+.outils{display:flex;align-items:center;gap:2px;margin-top:2px}
+.outils .num{font-size:15px;min-width:26px}
+.fl{width:44px;height:44px;display:grid;place-items:center}
+.fl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.outils .petit{margin-left:auto}
+.moities{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.moities .vue{position:relative;aspect-ratio:4/5;border:1px solid #000;overflow:hidden;background:#fff}
+.moities .vue img{width:100%;height:100%;object-fit:cover;display:block}
+.moities .vue span{position:absolute;left:14px;bottom:12px;background:#fff;padding:0 .16em;font-size:clamp(22px,2.6vw,38px);line-height:1.08;letter-spacing:-.015em}
+.moities .outils{gap:24px}
+.moities label{position:relative;cursor:pointer}
+.moities label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.moities label:focus-within{outline:2px solid #000;outline-offset:2px}
+
+#dit{position:fixed;white-space:pre-line;line-height:1.3;z-index:50;left:0;bottom:28px;max-width:calc(100vw - 20px);padding:.5em 1em .5em var(--marge);font-size:19px;letter-spacing:.02em;background:#00ff78;color:#000}
+#dit.non{background:#ff5a00}
+#dit:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:900px){
+:root{--marge:20px}
+.nom{margin-top:10px;font-size:16px}
+.cadre{display:block}
+.cote{position:static;height:auto;margin:0;padding:26px 0 0}
+.cote nav{gap:6px}
+.cote nav button{font-size:30px;min-height:44px}
+.pied{margin-top:14px}
+.corps{padding:34px 0 140px}
+.liste li{grid-template-columns:1fr auto;padding:8px 0}
+.liste time{grid-row:2;color:#666}
+.liste .petit{grid-row:1/3;grid-column:2}
+.deux{display:block}
+.champ.lien{grid-template-columns:1fr;padding-top:12px}
+.champ.lien input{height:44px}
+.atelier{display:block}
+.labo{position:static;margin-bottom:26px}
+.labo .vue{width:min(74vw,300px)}
+.fluos{gap:8px 14px}
+.fluos span{font-size:16px}
+.apercu{height:270px}
+.apercu .dit{left:16px}
+.apercu .boule{width:270px;right:-24%}
+.grille{grid-template-columns:1fr 1fr;gap:20px 12px}
+.grille .vue{height:140px}
+.outils{flex-wrap:wrap}
+.outils .petit{margin-left:0}
+.moities .outils{gap:14px}
+#dit{bottom:16px;font-size:17px}
+}
+</style>
+</head>
+<body>
+<a class="nom" href="/" aria-label="Noé Mémorable, voir le site"><i>N</i><i>O</i><i>É</i><i class="esp"></i><i>M</i><i>É</i><i>M</i><i>O</i><i>R</i><i>A</i><i>B</i><i>L</i><i>E</i></a>
+
+<main class="porte bleu" id="porte" hidden>
+<h1><span class="fluo">ADMIN</span></h1>
+<form id="entrer">
+<input type="text" name="identifiant" value="noe" autocomplete="username" class="sr" tabindex="-1" aria-hidden="true" readonly>
+<label class="champ"><span>MOT DE PASSE</span><input type="password" name="motdepasse" autocomplete="current-password" required></label>
+<div class="actions"><button class="ell">ENTRER</button></div>
+</form>
+</main>
+
+<div class="cadre" id="cadre" hidden>
+<div class="cote">
+<nav aria-label="Rubriques">
+<button data-page="numeros" class="orange">NUMÉROS<sup id="combien"></sup></button>
+<button data-page="prochainement" class="bleu">COMING SOON</button>
+<button data-page="sorties" class="jaune">SORTIES</button>
+<button data-page="galerie" class="vert">ZINE</button>
+</nav>
+<div class="pied"><a href="/" target="_blank" rel="noopener">VOIR LE SITE</a><button id="sortir">QUITTER</button></div>
+</div>
+
+<main class="corps">
+<section id="p-numeros" class="orange" aria-label="Numéros"></section>
+<section id="p-prochainement" class="bleu" aria-label="Coming soon"></section>
+<section id="p-sorties" class="jaune" aria-label="Sorties"></section>
+<section id="p-galerie" class="vert" aria-label="Zine">
+<label class="depot" id="depot"><b>AJOUTER DES PHOTOS</b><span class="info gris">CLIQUE OU GLISSE TES FICHIERS ICI</span><input type="file" accept="image/*" multiple aria-label="Ajouter des photos"></label>
+<ul class="grille" id="grille"></ul>
+<h2 class="titre3">PHOTOS DE LA PAGE DE DÉPART</h2>
+<div class="moities" id="moities"></div>
+</section>
+</main>
+</div>
+
+<div id="dit" role="status"></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
