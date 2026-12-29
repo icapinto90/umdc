@@ -120,6 +120,7 @@ function limite(max, minutes, message) {
 }
 
 app.use('/fichiers', express.static(path.join(__dirname, 'public', 'fichiers'), { maxAge: '30d' }));
+app.get('/favicon.ico', (q, r) => r.set('Cache-Control', 'public, max-age=86400').sendFile(path.join(__dirname, 'public', 'fichiers', 'icone-48.png')));
 app.use('/photos', express.static(PHOTOS, { maxAge: '365d', immutable: true, index: false }));
 
 const SITE = fs.readFileSync(path.join(__dirname, 'pages', 'site.html'), 'utf8');
